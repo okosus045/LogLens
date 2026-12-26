@@ -15,3 +15,15 @@ class ReviewRegression(unittest.TestCase):
         for marker in ('FIXTURE_ONLY_123','FIXTURE_ONLY_456','SyntheticFixture'):
             self.assertNotIn(marker,output)
         self.assertIn("<REDACTED>",output);self.assertIn("<PATH>",output)
+
+
+class TestWindowsIdentity(unittest.TestCase):
+    def test_creation_time_difference_is_not_content_change_on_windows(self):
+        from types import SimpleNamespace
+        from loglens.core import _key
+        a=SimpleNamespace(st_dev=1,st_ino=12,st_size=41,st_mtime_ns=100,st_ctime_ns=300)
+        b=SimpleNamespace(st_dev=1,st_ino=12,st_size=41,st_mtime_ns=100,st_ctime_ns=200)
+        self.assertEqual(_key(a,'nt'),_key(b,'nt'))
+        self.assertNotEqual(_key(a,'posix'),_key(b,'posix'))
+        b.st_mtime_ns=101
+        self.assertNotEqual(_key(a,'nt'),_key(b,'nt'))
