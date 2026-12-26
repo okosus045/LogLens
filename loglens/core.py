@@ -189,7 +189,12 @@ class BudgetReader(io.RawIOBase):
         self.bytes_read+=read;return read
 
 
-def _key(stat_value):return (stat_value.st_dev,stat_value.st_ino,stat_value.st_size,stat_value.st_mtime_ns,stat_value.st_ctime_ns)
+def _key(stat_value,platform=None):
+    identity=(stat_value.st_dev,stat_value.st_ino,stat_value.st_size,stat_value.st_mtime_ns)
+    # Windows st_ctime is legacy file creation time, not Unix metadata-change time.
+    # It may be inconsistent between freshly created-file handles even when the
+    # same file's identity, length and content modification time agree.
+    return identity if (platform or os.name)=='nt' else identity+(stat_value.st_ctime_ns,)
 
 
 def _accept(report:Report,source:Source,parsed:Parsed,redactor:Redactor,all_levels:bool):
