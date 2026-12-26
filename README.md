@@ -57,3 +57,5 @@ python -m unittest discover -s tests -v
 34 tests passed: synthetic logs, severity/date/offset parsing, secret-like values and multiline PEM masking, JSON field omission, repeated message grouping, coverage/byte/line/cluster/timeline bounds, file identity/link exclusion, cancellation, unchanged inputs and actual CLI JSON. No user logs or external network touched. GUI code compiles and no-display fallback verified; visual desktop run remains unverified. Redaction tests validate specific patterns, not universal secrecy.
 
 MIT.
+
+- Redaction also handles common equals-separated CLI flags and repeated/escaped Windows home-path separators. This remains pattern-based and cannot guarantee anonymization.
