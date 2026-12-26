@@ -59,3 +59,7 @@ python -m unittest discover -s tests -v
 MIT.
 
 - Redaction also handles common equals-separated CLI flags and repeated/escaped Windows home-path separators. This remains pattern-based and cannot guarantee anonymization.
+
+Windows file-change checks use identity, size and modification time; legacy creation-time jitter alone is not treated as content mutation. These metadata checks cannot prove a stable snapshot against concurrent same-size/same-mtime writes.
+
+**Windows UI QA:** hidden Tk 9.0 window creation and natural size check passed after layout adjustment (938×1048 → 938×761). The window has not been visually inspected on screen.
